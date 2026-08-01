@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Alpha Zone IT"
+description = "A professional IT services company landing page for Alpha Zone Information Technology. Styled after NinjaOne's enterprise website — dark navy hero, vibrant green CTAs, feature tabs, client logos, testimonials, and a strong conversion-focused layout."
+version = "1.0.0"
+id = "artifacts/alphazone-it"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20929
+
+[services.development]
+run = "pnpm --filter @workspace/alphazone-it run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/alphazone-it", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/alphazone-it/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20929"
+BASE_PATH = "/"
